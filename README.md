@@ -1,5 +1,8 @@
 # SportManager
 
+> **Version multijoueur (mobile, web, API)** : tout est expliqué dans [docs/RECAP.md](docs/RECAP.md).
+> La suite de ce fichier décrit l'ancienne application WPF.
+
 Application de gestion d'equipes et de matchs (univers Quidditch) developpee en C# avec WPF.
 
 Le projet permet de:

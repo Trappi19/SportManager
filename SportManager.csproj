@@ -8,6 +8,8 @@
     <Nullable>enable</Nullable>
     <RootNamespace>SportManager</RootNamespace>
     <AssemblyName>SportManager</AssemblyName>
+    <!-- Les projets de src/ (Core, Api, Mobile, Web) se compilent séparément -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);src\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <!-- Exclure le code console et les fichiers générés du sous-projet WPF -->

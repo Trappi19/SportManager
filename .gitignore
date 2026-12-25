@@ -11,3 +11,11 @@
 /.vs
 /obj
 /obj/Debug
+
+# Nouveaux projets (src/)
+/src/**/bin/
+/src/**/obj/
+
+# Configuration locale et secrets
+appsettings.Local.json
+cle-jwt.local.txt

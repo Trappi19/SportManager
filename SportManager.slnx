@@ -1,3 +1,7 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SportManager.Api/SportManager.Api.csproj" />
+    <Project Path="src/SportManager.Core/SportManager.Core.csproj" />
+  </Folder>
   <Project Path="SportManager.csproj" />
 </Solution>

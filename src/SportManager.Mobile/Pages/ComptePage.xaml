@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:PageJeu xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:local="clr-namespace:SportManager.Mobile.Pages"
+               x:Class="SportManager.Mobile.Pages.ComptePage"
+               Title="Mon compte">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12" MaximumWidthRequest="700">
+            <Border Style="{StaticResource Carte}">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="Pseudo" Style="{StaticResource Titre}" />
+                    <Label x:Name="Serveur" Style="{StaticResource Discret}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="Administration" Style="{StaticResource Carte}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Administration" Style="{StaticResource Titre}" />
+                    <Label Text="La sauvegarde contient tous les comptes : ne la partage pas." Style="{StaticResource Discret}" />
+                    <Button Text="Exporter la base" AutomationId="Exporter" Style="{StaticResource BoutonViolet}" Clicked="Exporter_Clicked" />
+                    <Button Text="Restaurer une sauvegarde" AutomationId="Restaurer" Style="{StaticResource BoutonRouge}" Clicked="Restaurer_Clicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Se déconnecter" AutomationId="Deconnexion" Style="{StaticResource BoutonViolet}" Clicked="Deconnexion_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</local:PageJeu>

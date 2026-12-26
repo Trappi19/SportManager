@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:PageJeu xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:local="clr-namespace:SportManager.Mobile.Pages"
+               x:Class="SportManager.Mobile.Pages.ConnexionPage"
+               Shell.NavBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,48" Spacing="14" MaximumWidthRequest="460">
+            <Label Text="SportManager" Style="{StaticResource GrandTitre}" HorizontalOptions="Center" />
+            <Label x:Name="SousTitre" Style="{StaticResource Discret}" HorizontalOptions="Center" />
+
+            <Entry x:Name="Pseudo" AutomationId="Pseudo" Placeholder="Pseudo" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False" />
+            <Entry x:Name="MotDePasse" AutomationId="MotDePasse" Placeholder="Mot de passe" IsPassword="True" />
+            <Entry x:Name="NomEquipe" AutomationId="NomEquipe" Placeholder="Nom de ton équipe" />
+
+            <Button x:Name="Valider" AutomationId="Valider" Style="{StaticResource BoutonOr}" Clicked="Valider_Clicked" />
+            <Button x:Name="Basculer" AutomationId="Basculer" Style="{StaticResource BoutonTexte}" Clicked="Basculer_Clicked" />
+
+            <Border Style="{StaticResource Carte}" Margin="0,24,0,0">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Adresse du serveur" Style="{StaticResource Discret}" />
+                    <Entry x:Name="Adresse" AutomationId="Adresse" Placeholder="192.168.1.20" Keyboard="Url" />
+                    <Label Text="L'adresse IP du PC qui fait tourner l'API, sur le même Wi-Fi."
+                           Style="{StaticResource Discret}" FontSize="12" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</local:PageJeu>

@@ -9,7 +9,7 @@ La nouvelle se joue **à plusieurs, sur mobile et sur le web**, avec une base de
 |---|---|---|---|
 | API et base de données | Sevan | `src/SportManager.Api` | Fait et testé |
 | Règles du jeu et contrats | Sevan | `src/SportManager.Core` | Fait et testé |
-| Application mobile (MAUI) | Sevan | `src/SportManager.Mobile` | À faire |
+| Application mobile (MAUI) | Sevan | `src/SportManager.Mobile` | Fait et testé (Android) |
 | **Site web** | **Toi** | `src/SportManager.Web` | **À faire** |
 
 **Le site web, c'est uniquement de l'interface** : des écrans qui appellent l'API. Tu n'as pas à toucher à la base,
@@ -188,6 +188,9 @@ OUVERT ──(un adversaire rejoint)──► COMPLET ──(les deux sont prêt
 À savoir :
 - On ne peut être que dans **un salon à la fois**. Au chargement de la page, appelle `GET /api/salons/courant` pour y revenir.
 - Changer sa composition remet les deux managers en « pas prêt ».
+- L'invité qui part reçoit lui aussi `SalonModifie`, avec un salon où il n'est plus. Le plus sûr, c'est ce que fait le mobile :
+  à chaque événement, redemander `GET /api/salons/courant`, puis la liste s'il n'y en a pas.
+- Le dernier à cliquer sur « Prêt » apprend le résultat deux fois : dans la réponse (`idMatch`) et par `MatchTermine`. Ne l'afficher qu'une fois.
 - Un salon sans aucune action pendant 30 minutes se ferme. Aucun événement n'est envoyé dans ce cas.
 
 ### Temps réel (SignalR)
@@ -267,11 +270,50 @@ Ordre conseillé : connexion → mon équipe → contre l'IA → historique → 
 
 ## 7. L'application mobile
 
-Application .NET MAUI, pour Android et Windows (iOS demande un Mac), avec les mêmes écrans et les mêmes routes que le web.
+Application .NET MAUI en XAML, pour Android et Windows (iOS demande un Mac), avec les mêmes écrans et les mêmes routes que le web.
+Le code peut servir de modèle pour le site :
 
-- Android bloque le HTTP simple par défaut : il faudra l'autoriser dans le manifeste.
-- Le jeton se garde dans `SecureStorage`.
-- L'adresse de l'API doit être réglable dans l'application, car elle change selon le réseau.
+| Dossier ou fichier | Contenu |
+|---|---|
+| `Services/ApiClient.cs` | Une méthode par route de l'API, et la gestion des erreurs. Sans code MAUI : **réutilisable tel quel en Blazor** |
+| `Services/TempsReel.cs` | La connexion SignalR, qui se rétablit toute seule |
+| `Services/Session.cs` | Le compte connecté et l'adresse du serveur, gardés sur le téléphone |
+| `Pages/` | Un écran par fichier. `PageJeu.cs` est leur base commune (chargement et erreurs) |
+| `AppShell.xaml` | Les onglets et la navigation |
+| `Resources/Styles/Theme.xaml` | Les couleurs violet et or, reprises de la version WPF |
+
+Le mobile a sa propre solution, `SportManager.Mobile.slnx`. **Pour faire le web, ouvre `SportManager.slnx`** : tu n'as pas besoin d'installer MAUI.
+
+### La compiler
+
+Une seule fois, dans un terminal administrateur (il faut aussi le SDK Android, installé avec Android Studio) :
+
+```powershell
+dotnet workload install maui-android maui-windows
+```
+
+Version Windows, pratique pour tester vite :
+
+```powershell
+dotnet run --project src/SportManager.Mobile -f net11.0-windows10.0.19041.0
+```
+
+Fichier APK à installer sur un téléphone :
+
+```powershell
+dotnet publish src/SportManager.Mobile -f net11.0-android -c Release -p:AndroidPackageFormat=apk
+```
+
+Il est créé dans `src/SportManager.Mobile/bin/Release/net11.0-android/publish/` : prendre celui qui finit par `-Signed.apk`.
+
+### Jouer depuis un téléphone
+
+1. Le téléphone et le PC sont sur le même réseau Wi-Fi, et l'API est lancée.
+2. Sur le PC, `ipconfig` donne l'adresse IPv4, par exemple `192.168.1.20`.
+3. Dans l'application, taper cette adresse dans « Adresse du serveur ». Le port 5000 est ajouté tout seul.
+
+Si le serveur ne répond pas : vérifier que le pare-feu Windows autorise l'API sur les réseaux privés. Certains Wi-Fi d'école
+empêchent les appareils de se parler ; un partage de connexion règle le problème.
 
 ## 8. Sauvegarde et restauration
 

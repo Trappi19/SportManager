@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:PageJeu xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:local="clr-namespace:SportManager.Mobile.Pages"
+               xmlns:c="clr-namespace:SportManager.Core.Contrats;assembly=SportManager.Core"
+               x:Class="SportManager.Mobile.Pages.SalonsPage"
+               Title="Contre un joueur">
+    <RefreshView Refreshing="Actualiser">
+        <ScrollView>
+            <Grid Padding="16" MaximumWidthRequest="700">
+
+                <!-- Je ne suis dans aucun salon : créer ou rejoindre -->
+                <VerticalStackLayout x:Name="VueListe" Spacing="10" IsVisible="False">
+                    <Label x:Name="MonNiveau" Style="{StaticResource Titre}" />
+                    <Label x:Name="Info" TextColor="{StaticResource Or}" IsVisible="False" />
+
+                    <Border Style="{StaticResource Carte}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Entry x:Name="NomSalon" AutomationId="NomSalon" Placeholder="Nom du salon" MaxLength="50" />
+                            <Button Grid.Column="1" Text="Créer" AutomationId="CreerSalon" Style="{StaticResource BoutonOr}" Clicked="Creer_Clicked" />
+                        </Grid>
+                    </Border>
+
+                    <Label Text="Salons ouverts" Style="{StaticResource Titre}" />
+                    <VerticalStackLayout x:Name="Salons">
+                        <BindableLayout.EmptyView>
+                            <Label Text="Aucun salon pour l'instant. Crée le tien !" Style="{StaticResource Discret}" />
+                        </BindableLayout.EmptyView>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="c:SalonDto">
+                                <Border Style="{StaticResource Carte}" Margin="0,0,0,8">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                        <Label Text="{Binding Hote.Niveau}" Style="{StaticResource Niveau}" />
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                            <Label Text="{Binding Nom}" FontAttributes="Bold" FontSize="16" />
+                                            <Label Text="{Binding Hote.Nom}" />
+                                            <Label Text="{Binding Hote.Manager, StringFormat='Manager : {0}'}" Style="{StaticResource Discret}" />
+                                        </VerticalStackLayout>
+                                        <Button Grid.Column="2" Text="Rejoindre" Style="{StaticResource BoutonOr}" Clicked="Rejoindre_Clicked" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Je suis dans un salon -->
+                <VerticalStackLayout x:Name="VueSalon" Spacing="12" IsVisible="False" x:DataType="local:SalonVue">
+                    <Label Text="{Binding Salon.Nom}" Style="{StaticResource GrandTitre}" HorizontalOptions="Center" />
+
+                    <Border Style="{StaticResource Carte}">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                            <Label Text="{Binding Salon.Hote.Niveau}" Style="{StaticResource Niveau}" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="{Binding Salon.Hote.Nom}" FontAttributes="Bold" FontSize="16" />
+                                <Label Text="{Binding Salon.Hote.Manager}" Style="{StaticResource Discret}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="{Binding EtatHote}" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                    <Label Text="VS" Style="{StaticResource Titre}" HorizontalOptions="Center" />
+
+                    <Border Style="{StaticResource Carte}">
+                        <Grid>
+                            <Label Text="En attente d'un adversaire..." Style="{StaticResource Discret}"
+                                   HorizontalOptions="Center" IsVisible="{Binding EnAttente}" />
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" IsVisible="{Binding Complet}">
+                                <Label Text="{Binding NiveauInvite}" Style="{StaticResource Niveau}" />
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                    <Label Text="{Binding NomInvite}" FontAttributes="Bold" FontSize="16" />
+                                    <Label Text="{Binding ManagerInvite}" Style="{StaticResource Discret}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="{Binding EtatInvite}" VerticalOptions="Center" />
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Label Text="Le match commence dès que les deux managers sont prêts." Style="{StaticResource Discret}" HorizontalOptions="Center" />
+                    <Button Text="{Binding TextePret}" AutomationId="Pret" IsVisible="{Binding Complet}" Style="{StaticResource BoutonOr}" Clicked="Pret_Clicked" />
+                    <Button Text="Quitter le salon" AutomationId="QuitterSalon" Style="{StaticResource BoutonRouge}" Clicked="Quitter_Clicked" />
+                </VerticalStackLayout>
+            </Grid>
+        </ScrollView>
+    </RefreshView>
+</local:PageJeu>

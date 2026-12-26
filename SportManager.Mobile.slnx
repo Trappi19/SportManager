@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/SportManager.Api/SportManager.Api.csproj" />
+  <Project Path="src/SportManager.Core/SportManager.Core.csproj" />
+  <Project Path="src/SportManager.Mobile/SportManager.Mobile.csproj" />
+</Solution>

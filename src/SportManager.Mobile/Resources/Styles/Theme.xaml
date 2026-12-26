@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Palette violet / or, reprise de la version WPF -->
+    <Color x:Key="Fond">#0E0826</Color>
+    <Color x:Key="FondCarte">#1C1248</Color>
+    <Color x:Key="FondSaisie">#150D35</Color>
+    <Color x:Key="Bordure">#3A2A7A</Color>
+    <Color x:Key="Or">#F5A623</Color>
+    <Color x:Key="Violet">#3A2090</Color>
+    <Color x:Key="Rouge">#C0392B</Color>
+    <Color x:Key="Alerte">#FF8A7A</Color>
+    <Color x:Key="Texte">#FFFFFF</Color>
+    <Color x:Key="TexteDiscret">#B0A3DC</Color>
+
+    <Style TargetType="Page" ApplyToDerivedTypes="True">
+        <Setter Property="BackgroundColor" Value="{StaticResource Fond}" />
+    </Style>
+    <Style TargetType="Shell" ApplyToDerivedTypes="True">
+        <Setter Property="Shell.BackgroundColor" Value="{StaticResource FondCarte}" />
+        <Setter Property="Shell.ForegroundColor" Value="{StaticResource Texte}" />
+        <Setter Property="Shell.TitleColor" Value="{StaticResource Texte}" />
+        <Setter Property="Shell.TabBarBackgroundColor" Value="{StaticResource FondCarte}" />
+        <Setter Property="Shell.TabBarForegroundColor" Value="{StaticResource Or}" />
+        <Setter Property="Shell.TabBarTitleColor" Value="{StaticResource Or}" />
+        <Setter Property="Shell.TabBarUnselectedColor" Value="{StaticResource TexteDiscret}" />
+    </Style>
+
+    <!-- Textes -->
+    <Style TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Texte}" />
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style x:Key="GrandTitre" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Or}" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="30" />
+    </Style>
+    <Style x:Key="Titre" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Texte}" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="19" />
+    </Style>
+    <Style x:Key="Discret" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource TexteDiscret}" />
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style x:Key="Niveau" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Or}" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!-- Boutons -->
+    <Style x:Key="BoutonBase" TargetType="Button">
+        <Setter Property="TextColor" Value="{StaticResource Texte}" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="16,10" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+    <Style x:Key="BoutonOr" TargetType="Button" BasedOn="{StaticResource BoutonBase}">
+        <Setter Property="BackgroundColor" Value="{StaticResource Or}" />
+        <Setter Property="TextColor" Value="{StaticResource FondCarte}" />
+    </Style>
+    <Style x:Key="BoutonViolet" TargetType="Button" BasedOn="{StaticResource BoutonBase}">
+        <Setter Property="BackgroundColor" Value="{StaticResource Violet}" />
+    </Style>
+    <Style x:Key="BoutonRouge" TargetType="Button" BasedOn="{StaticResource BoutonBase}">
+        <Setter Property="BackgroundColor" Value="{StaticResource Rouge}" />
+    </Style>
+    <Style x:Key="BoutonTexte" TargetType="Button" BasedOn="{StaticResource BoutonBase}">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{StaticResource Or}" />
+    </Style>
+
+    <!-- Blocs et saisies -->
+    <Style x:Key="Carte" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource FondCarte}" />
+        <Setter Property="Stroke" Value="{StaticResource Bordure}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+        <Setter Property="Padding" Value="14" />
+    </Style>
+    <Style TargetType="Entry">
+        <Setter Property="TextColor" Value="{StaticResource Texte}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource TexteDiscret}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource FondSaisie}" />
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+    </Style>
+</ResourceDictionary>

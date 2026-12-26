@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android bloque le HTTP sans chiffrement par défaut. On l'autorise, car l'adresse du PC change selon le réseau. -->
+<network-security-config>
+  <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:PageJeu xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:local="clr-namespace:SportManager.Mobile.Pages"
+               x:Class="SportManager.Mobile.Pages.ResultatPage"
+               Title="Résultat du match">
+    <ScrollView>
+        <VerticalStackLayout x:Name="Contenu" Padding="16" Spacing="12" MaximumWidthRequest="700"
+                             IsVisible="False" x:DataType="local:ResultatVue">
+            <Label Text="{Binding Issue}" Style="{StaticResource GrandTitre}" HorizontalOptions="Center" />
+            <Label Text="{Binding ModeEtDate}" Style="{StaticResource Discret}" HorizontalOptions="Center" />
+
+            <Border Style="{StaticResource Carte}">
+                <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="12">
+                    <Label Text="{Binding Match.NomEquipe1}" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="{Binding Score}" Style="{StaticResource Niveau}" FontSize="34" />
+                    <Label Grid.Column="2" Text="{Binding Match.NomEquipe2}" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Label Text="Buteurs" Style="{StaticResource Titre}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Buteurs}" Spacing="4">
+                <BindableLayout.EmptyView>
+                    <Label Text="Aucun but dans ce match." Style="{StaticResource Discret}" />
+                </BindableLayout.EmptyView>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="local:LigneResultat">
+                        <VerticalStackLayout Margin="0,2">
+                            <Label Text="{Binding Titre}" />
+                            <Label Text="{Binding Detail}" Style="{StaticResource Discret}" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label Text="Blessés" Style="{StaticResource Titre}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Blesses}" Spacing="4">
+                <BindableLayout.EmptyView>
+                    <Label Text="Personne, tout le monde est en forme." Style="{StaticResource Discret}" />
+                </BindableLayout.EmptyView>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="local:LigneResultat">
+                        <VerticalStackLayout Margin="0,2">
+                            <Label Text="{Binding Titre}" TextColor="{StaticResource Alerte}" />
+                            <Label Text="{Binding Detail}" Style="{StaticResource Discret}" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</local:PageJeu>

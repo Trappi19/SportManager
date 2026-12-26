@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:PageJeu xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:local="clr-namespace:SportManager.Mobile.Pages"
+               x:Class="SportManager.Mobile.Pages.HistoriquePage"
+               Title="Historique">
+    <RefreshView Refreshing="Actualiser">
+        <CollectionView x:Name="Matchs" Margin="16" MaximumWidthRequest="700">
+            <CollectionView.EmptyView>
+                <Label x:Name="Vide" Style="{StaticResource Discret}" HorizontalOptions="Center" Margin="0,40" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:MatchVue">
+                    <Border Style="{StaticResource Carte}" Margin="0,0,0,8">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="Match_Tapped" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="3">
+                                <Label Text="{Binding Issue}" TextColor="{Binding Couleur}" FontAttributes="Bold" />
+                                <Label Text="{Binding Equipes}" />
+                                <Label Text="{Binding ModeEtDate}" Style="{StaticResource Discret}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding Score}" Style="{StaticResource Niveau}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+</local:PageJeu>

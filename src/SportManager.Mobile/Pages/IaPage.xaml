@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:PageJeu xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:local="clr-namespace:SportManager.Mobile.Pages"
+               xmlns:c="clr-namespace:SportManager.Core.Contrats;assembly=SportManager.Core"
+               x:Class="SportManager.Mobile.Pages.IaPage"
+               Title="Contre l'IA">
+    <RefreshView Refreshing="Actualiser">
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="10" MaximumWidthRequest="700">
+                <Label x:Name="MonNiveau" Style="{StaticResource Titre}" />
+                <Label Text="Choisis ton adversaire, le match se joue tout de suite." Style="{StaticResource Discret}" />
+                <VerticalStackLayout x:Name="Equipes">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="c:EquipeResumeDto">
+                            <Border Style="{StaticResource Carte}" Margin="0,0,0,8">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                    <Label Text="{Binding Niveau}" Style="{StaticResource Niveau}" />
+                                    <Label Grid.Column="1" Text="{Binding Nom}" FontAttributes="Bold" FontSize="16" VerticalOptions="Center" />
+                                    <Button Grid.Column="2" Text="Jouer" Style="{StaticResource BoutonOr}" Clicked="Jouer_Clicked" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</local:PageJeu>

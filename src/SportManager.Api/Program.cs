@@ -68,6 +68,11 @@ app.Use(async (contexte, suite) =>
         contexte.Response.StatusCode = e.CodeHttp;
         await contexte.Response.WriteAsJsonAsync(new { message = e.Message });
     }
+    catch (BadHttpRequestException e)
+    {
+        contexte.Response.StatusCode = e.StatusCode;
+        await contexte.Response.WriteAsJsonAsync(new { message = "Données illisibles ou incomplètes." });
+    }
     catch (MySqlException e) when (e.ErrorCode is MySqlErrorCode.LockDeadlock or MySqlErrorCode.LockWaitTimeout)
     {
         contexte.Response.StatusCode = 409;   // la transaction a été annulée, rien n'est enregistré
